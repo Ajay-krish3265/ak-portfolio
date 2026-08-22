@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NEO IPC Envelope",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "message_id",
+    "timestamp_utc",
+    "source",
+    "message_type",
+    "priority",
+    "payload"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^v[0-9]+\\.[0-9]+$" },
+    "message_id": { "type": "string", "minLength": 8 },
+    "correlation_id": { "type": "string" },
+    "timestamp_utc": { "type": "string", "format": "date-time" },
+    "source": { "type": "string", "enum": ["sensor_service", "brain", "tray", "watchdog"] },
+    "message_type": {
+      "type": "string",
+      "enum": [
+        "heartbeat",
+        "event_batch_available",
+        "anomaly_detected",
+        "incident_request",
+        "analysis_result",
+        "user_query",
+        "voice_command",
+        "control_command",
+        "error"
+      ]
+    },
+    "priority": { "type": "string", "enum": ["low", "normal", "high", "critical"] },
+    "timeout_ms": { "type": "integer", "minimum": 100, "maximum": 120000 },
+    "payload": { "type": "object" }
+  },
+  "additionalProperties": false
+}
